@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KanyaExplore — Discover, plan and book your Kanyakumari experience.">
+  <title>{% block title %}KanyaExplore — Discover Kanyakumari{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Cursor Glow -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="/" class="nav-logo">
+          <div class="logo-icon">🌿</div>
+          <span class="logo-text">Kanya<span>Explore</span></span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="/" class="{% if request.endpoint=='main.index'       %}active{% endif %}">Home</a></li>
+          <li><a href="/explore" class="{% if request.endpoint=='main.explore'      %}active{% endif %}">Explore</a>
+          </li>
+          <li><a href="/stay" class="{% if request.endpoint=='main.stay'         %}active{% endif %}">Stay</a></li>
+          <li><a href="/experiences"
+              class="{% if request.endpoint=='main.experiences'  %}active{% endif %}">Experiences</a></li>
+          <li><a href="/marketplace"
+              class="{% if request.endpoint=='main.marketplace'  %}active{% endif %}">Marketplace</a></li>
+          <li><a href="/about" class="{% if request.endpoint=='main.about'        %}active{% endif %}">About</a></li>
+        </ul>
+        <div class="nav-actions">
+          {% if current_user.is_authenticated %}
+          <div class="user-profile" title="View Profile">
+            <div class="user-avatar">
+              {% if current_user.avatar_url %}
+              <img src="{{ current_user.avatar_url }}" alt="{{ current_user.username }}">
+              {% else %}
+              {{ current_user.username[0] | upper }}
+              {% endif %}
+            </div>
+            <span class="user-name">Hi, {{ current_user.username }}</span>
+            <div class="profile-dropdown">
+              <a href="/dashboard/profile" class="dropdown-item">
+                <i class="fa fa-id-card"></i> Profile & Support
+              </a>
+              <a href="/dashboard/bookings" class="dropdown-item">
+                <i class="fa fa-calendar-check"></i> My Bookings
+              </a>
+              <div class="dropdown-divider"></div>
+              <a href="/auth/logout" class="dropdown-item" style="color:#f97b7b;">
+                <i class="fa fa-power-off"></i> Logout
+              </a>
+            </div>
+          </div>
+          {% else %}
+          <a href="/auth/login" class="btn btn-ghost btn-sm">Login</a>
+          <a href="/auth/register" class="btn btn-primary btn-sm">Sign Up</a>
+          {% endif %}
+        </div>
+        <button class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Flash Messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  <div class="flash-wrap">
+    {% for cat, msg in messages %}
+    <div class="flash flash-{{ cat }}">
+      <i
+        class="fa {% if cat=='success' %}fa-check-circle{% elif cat=='error' or cat=='danger' %}fa-exclamation-circle{% else %}fa-info-circle{% endif %}"></i>
+      {{ msg }}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% endwith %}
+
+  <!-- Page Content -->
+  <main class="page-transition">
+  {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="nav-logo" style="margin-bottom:4px;">
+            <div class="logo-icon" style="width:36px;height:36px;font-size:1.1rem;">🌿</div>
+            <span class="logo-text" style="font-size:1.2rem;">Kanya<span>Explore</span></span>
+          </a>
+          <p>Your verified one-stop portal for everything Kanyakumari — discover nature, book stays, and support tribal
+            communities.</p>
+        </div>
+        <div>
+          <p class="footer-heading">Explore</p>
+          <ul class="footer-links">
+            <li><a href="/explore">Destinations</a></li>
+            <li><a href="/stay">Accommodations</a></li>
+            <li><a href="/experiences">Experiences</a></li>
+            <li><a href="/marketplace">Marketplace</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">Company</p>
+          <ul class="footer-links">
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">Account</p>
+          <ul class="footer-links">
+            <li><a href="/auth/register">Sign Up</a></li>
+            <li><a href="/auth/login">Login</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 KanyaExplore. Made with ❤️ for Kanyakumari.</p>
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+
+</html>

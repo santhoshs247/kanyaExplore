@@ -1,0 +1,259 @@
+{% extends "base.html" %}
+{% block title %}KanyaExplore — Discover the Magic of Kanyakumari{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-bg"></div>
+    <!-- Floating particles -->
+    <div class="hero-particles">
+        <div class="hero-particle" style="left:10%;animation-duration:12s;animation-delay:0s;width:3px;height:3px;"></div>
+        <div class="hero-particle" style="left:20%;animation-duration:16s;animation-delay:2s;width:5px;height:5px;"></div>
+        <div class="hero-particle" style="left:35%;animation-duration:14s;animation-delay:4s;width:3px;height:3px;"></div>
+        <div class="hero-particle" style="left:50%;animation-duration:18s;animation-delay:1s;width:4px;height:4px;"></div>
+        <div class="hero-particle" style="left:65%;animation-duration:13s;animation-delay:3s;width:3px;height:3px;"></div>
+        <div class="hero-particle" style="left:75%;animation-duration:15s;animation-delay:5s;width:5px;height:5px;"></div>
+        <div class="hero-particle" style="left:85%;animation-duration:17s;animation-delay:2s;width:3px;height:3px;"></div>
+        <div class="hero-particle" style="left:5%;animation-duration:19s;animation-delay:6s;width:4px;height:4px;"></div>
+        <div class="hero-particle" style="left:42%;animation-duration:11s;animation-delay:1s;width:3px;height:3px;opacity:0.5;"></div>
+        <div class="hero-particle" style="left:58%;animation-duration:20s;animation-delay:4s;width:4px;height:4px;opacity:0.4;"></div>
+        <div class="hero-particle" style="left:92%;animation-duration:14s;animation-delay:7s;width:3px;height:3px;opacity:0.6;"></div>
+        <div class="hero-particle" style="left:28%;animation-duration:16s;animation-delay:3s;width:5px;height:5px;opacity:0.5;"></div>
+    </div>
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-badge">🌿 &nbsp;Tamil Nadu's Hidden Gem</div>
+            <h1 class="hero-title">
+                Discover the <br>
+                <span class="accent">Beauty of</span><br>
+                Kanyakumari
+            </h1>
+            <p class="hero-sub">Verified places, tribal experiences, and curated stays — all in one trusted portal. Plan
+                your perfect getaway to India's southernmost paradise.</p>
+            <div class="hero-cta">
+                <a href="/explore" class="btn btn-primary"><i class="fa fa-compass"></i> Start Exploring</a>
+                <a href="/stay" class="btn btn-outline"><i class="fa fa-bed"></i> Find a Stay</a>
+            </div>
+            <div class="hero-stats">
+                <div>
+                    <div class="stat-num">50+</div>
+                    <div class="stat-lbl">Destinations</div>
+                </div>
+                <div>
+                    <div class="stat-num">120+</div>
+                    <div class="stat-lbl">Verified Stays</div>
+                </div>
+                <div>
+                    <div class="stat-num">30+</div>
+                    <div class="stat-lbl">Experiences</div>
+                </div>
+                <div>
+                    <div class="stat-num">5K+</div>
+                    <div class="stat-lbl">Happy Tourists</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Search -->
+<section class="search-section">
+    <div class="container">
+        <form class="search-card" action="/explore" method="GET">
+            <div class="s-field">
+                <label>Where to?</label>
+                <input type="text" name="q" placeholder="Kanyakumari Lake, Tribal Zone...">
+            </div>
+            <div class="s-field">
+                <label>Category</label>
+                <select name="category">
+                    <option value="">All Categories</option>
+                    <option>Nature</option>
+                    <option>Culture</option>
+                    <option>Adventure</option>
+                    <option>Lake</option>
+                    <option>Wildlife</option>
+                </select>
+            </div>
+            <div class="s-field">
+                <label>Stay Type</label>
+                <select name="type">
+                    <option value="">Any Stay</option>
+                    <option>Hotel</option>
+                    <option>Homestay</option>
+                    <option>Eco-Lodge</option>
+                    <option>Tribal Homestay</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary"><i class="fa fa-search"></i> Search</button>
+        </form>
+    </div>
+</section>
+
+<!-- Why KanyaExplore -->
+<section class="section">
+    <div class="container">
+        <div class="text-center reveal">
+            <span class="section-tag">Why Us</span>
+            <h2 class="section-title">Everything You Need</h2>
+            <p class="section-sub">One platform — verified info, real bookings, tribal support.</p>
+        </div>
+        <div class="feat-grid reveal">
+            <div class="feat-card">
+                <div class="feat-icon">✅</div>
+                <div class="feat-title">Verified Listings</div>
+                <p class="feat-desc">All places and stays are government-verified for authenticity and safety.</p>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon">🏘️</div>
+                <div class="feat-title">Tribal-First</div>
+                <p class="feat-desc">Direct income to tribal communities through guides, stays, and marketplace.</p>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon">🗺️</div>
+                <div class="feat-title">Trip Planner</div>
+                <p class="feat-desc">Smart itinerary builder tailored to your interests and travel dates.</p>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon">🌱</div>
+                <div class="feat-title">Eco-Focus</div>
+                <p class="feat-desc">Sustainability ratings on every property to help you travel responsibly.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Popular Destinations -->
+<section class="section" style="padding-top:0;">
+    <div class="container">
+        <div class="text-center reveal">
+            <span class="section-tag">Explore</span>
+            <h2 class="section-title">Popular Destinations</h2>
+            <p class="section-sub">Handpicked gems across Kanyakumari's forests, lakes and coasts.</p>
+        </div>
+        {% if places %}
+        <div class="grid-3 reveal">
+            {% for p in places %}
+            <a href="/explore/{{ p.id }}" style="text-decoration:none;">
+                <div class="dest-card">
+                    <div class="dest-img">
+                        {% if p.image_url %}
+                        <img src="{{ p.image_url }}" alt="{{ p.name }}">
+                        {% endif %}
+                        <span class="dest-cat">{{ p.category or 'Nature' }}</span>
+                        <span class="dest-rating">⭐ {{ p.rating }}</span>
+                    </div>
+                    <div class="dest-body">
+                        <div class="dest-name">{{ p.name }}</div>
+                        <div class="dest-desc">{{ p.description }}</div>
+                        <div class="dest-footer">
+                            <span class="dest-loc"><i class="fa fa-map-marker-alt"></i> {{ p.location }}</span>
+                            <span class="btn btn-sm btn-outline">View</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+        {% else %}
+        <!-- Sample cards when DB is empty -->
+        <div class="grid-3 reveal">
+            {% for item in [
+            ('Mathikettan Shola', 'Nature', '4.8', 'Dense shola forests home to rare birds and wildlife species.',
+            'Kanyakumari'),
+            ('Kanyakumari Lake', 'Lake', '4.9', 'Serene freshwater lake surrounded by lush green hills.', 'Kanyakumari
+            Town'),
+            ('Tribal Forest Trail', 'Adventure', '4.7', 'Guided trek through tribal territory with expert local
+            guides.', 'Interior Zone')
+            ] %}
+            <div class="dest-card">
+                <div class="dest-img"
+                    style="background: linear-gradient(135deg,#1b4332,#2d6a4f); display:flex; align-items:center; justify-content:center; font-size:3rem;">
+                    🌿</div>
+                <div class="dest-body" style="padding-top:0;">
+                    <div
+                        style="height:200px;background:linear-gradient(135deg,#1b4332,#0d2818);display:flex;align-items:center;justify-content:center;font-size:3rem;margin:-18px -20px 18px;position:relative;">
+                        🌿
+                        <span class="dest-cat">{{ item[1] }}</span>
+                        <span class="dest-rating">⭐ {{ item[2] }}</span>
+                    </div>
+                    <div class="dest-name">{{ item[0] }}</div>
+                    <div class="dest-desc">{{ item[3] }}</div>
+                    <div class="dest-footer">
+                        <span class="dest-loc"><i class="fa fa-map-marker-alt"></i> {{ item[4] }}</span>
+                        <span class="btn btn-sm btn-outline">View</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        <div class="text-center" style="margin-top:36px;">
+            <a href="/explore" class="btn btn-outline">View All Destinations <i class="fa fa-arrow-right"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Stays -->
+<section class="section"
+    style="background: rgba(27,67,50,0.06); border-top:1px solid var(--glass-border); border-bottom:1px solid var(--glass-border);">
+    <div class="container">
+        <div class="text-center reveal">
+            <span class="section-tag">Stay</span>
+            <h2 class="section-title">Featured Accommodations</h2>
+            <p class="section-sub">From cosy tribal homestays to verified eco-lodges.</p>
+        </div>
+        <div class="grid-4 reveal">
+            {% for s in [
+            ('Tribal Haven Homestay','Tribal Homestay','₹800','Kanyakumari Hills','WiFi','Meals'),
+            ('Green Canopy Eco-Lodge','Eco-Lodge','₹1,500','Forest Reserve','Pool','Trek'),
+            ('Lakeview Retreat','Homestay','₹1,200','Lakeside','Garden','Boating'),
+            ('Heritage Guest House','Hotel','₹2,000','Town Centre','AC','Parking')
+            ] %}
+            <div class="stay-card">
+                <div class="stay-img"
+                    style="background:linear-gradient(135deg,#1b4332,#2d6a4f);display:flex;align-items:center;justify-content:center;font-size:2.5rem;">
+                    🏡
+                    <span class="stay-verified">✔ Verified</span>
+                </div>
+                <div class="stay-body">
+                    <div class="stay-type">{{ s[1] }}</div>
+                    <div class="stay-name">{{ s[0] }}</div>
+                    <div class="stay-loc"><i class="fa fa-map-marker-alt"></i> {{ s[3] }}</div>
+                    <div class="stay-tags">
+                        <span class="stay-tag">{{ s[4] }}</span>
+                        <span class="stay-tag">{{ s[5] }}</span>
+                    </div>
+                    <div class="stay-foot">
+                        <div>
+                            <div class="price-main">{{ s[2] }}</div>
+                            <div class="price-sub">per night</div>
+                        </div>
+                        <a href="/stay" class="btn btn-primary btn-sm">Book</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center" style="margin-top:36px;">
+            <a href="/stay" class="btn btn-outline">Browse All Stays <i class="fa fa-arrow-right"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="section">
+    <div class="container">
+        <div class="text-center reveal" style="max-width:600px; margin:0 auto;">
+            <span class="section-tag">Get Started</span>
+            <h2 class="section-title">Plan Your Trip Today</h2>
+            <p class="section-sub" style="margin-bottom:32px;">Join thousands of tourists and help support Kanyakumari's
+                tribal communities.</p>
+            <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+                <a href="/auth/register" class="btn btn-primary"><i class="fa fa-user-plus"></i> Create Free Account</a>
+                <a href="/explore" class="btn btn-outline"><i class="fa fa-compass"></i> Explore First</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

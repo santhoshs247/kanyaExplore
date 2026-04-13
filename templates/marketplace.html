@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Tribal Marketplace — KanyaExplore{% endblock %}
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <span class="section-tag">Marketplace</span>
+        <h1>Tribal Marketplace</h1>
+        <p>Shop authentic handcrafted products directly from Kanyakumari's tribal artisans.</p>
+    </div>
+</div>
+<section class="section">
+    <div class="container">
+        <div class="filter-bar">
+            <button class="filter-btn active">All</button>
+            <button class="filter-btn">🎨 Handicraft</button>
+            <button class="filter-btn">🧵 Textiles</button>
+            <button class="filter-btn">🍯 Food & Honey</button>
+            <button class="filter-btn">🖼️ Art</button>
+        </div>
+        <div class="grid-4">
+            {% for p in [
+            ('Tribal Bamboo Basket','🎨 Handicraft','₹350','Handwoven bamboo basket from tribal artisans.','🧺'),
+            ('Forest Honey (500g)','🍯 Food','₹280','Pure wild honey collected from shola forests.','🍯'),
+            ('Tribal Art Painting','🖼️ Art','₹1,200','Hand-painted tribal motif on natural canvas.','🎨'),
+            ('Handloom Shawl','🧵 Textile','₹650','Traditional handloom woven tribal shawl.','🧣'),
+            ('Bamboo Flute','🎵 Craft','₹450','Handcrafted flute by tribal musicians.','🎵'),
+            ('Herbal Spice Pack','🌿 Food','₹220','Locally grown herbs and rare forest spices.','🌿'),
+            ('Clay Tribal Pot','🎨 Handicraft','₹400','Traditional clay pot hand-shaped by tribal potters.','🏺'),
+            ('Leaf Plate Set (10)','🌿 Eco','₹150','Eco-friendly leaf plates — 100% natural.','🍃')
+            ] %}
+            <div class="stay-card reveal">
+                <div class="stay-img"
+                    style="background:linear-gradient(135deg,#2d6a4f,#1b4332);display:flex;align-items:center;justify-content:center;font-size:3rem;">
+                    {{ p[4] }}
+                </div>
+                <div class="stay-body">
+                    <div class="stay-type">{{ p[1] }}</div>
+                    <div class="stay-name">{{ p[0] }}</div>
+                    <div style="font-size:0.83rem;color:var(--text-sec);line-height:1.6;margin-bottom:14px;">{{ p[3] }}
+                    </div>
+                    <div class="stay-foot">
+                        <div>
+                            <div class="price-main">{{ p[2] }}</div>
+                            <div class="price-sub">per item</div>
+                        </div>
+                        <a href="/auth/login" class="btn btn-primary btn-sm">Buy Now</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

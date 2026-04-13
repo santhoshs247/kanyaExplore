@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}About Us — KanyaExplore{% endblock %}
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <span class="section-tag">About</span>
+        <h1>About KanyaExplore</h1>
+        <p>Our mission is to connect the world with Kanyakumari's hidden beauty — sustainably.</p>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <!-- Mission -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-bottom:80px;"
+            class="reveal">
+            <div>
+                <span class="section-tag">Our Mission</span>
+                <h2 class="section-title">Empowering Communities Through Tourism</h2>
+                <p style="color:var(--text-sec);line-height:1.8;margin-bottom:20px;">
+                    Kanyakumari is blessed with stunning green cover, pristine lakes, and a rich tribal heritage.
+                    Yet, it lacked a dedicated, verified digital platform for tourists to discover and book experiences.
+                </p>
+                <p style="color:var(--text-sec);line-height:1.8;">
+                    <strong style="color:var(--text);">KanyaExplore</strong> bridges that gap — bringing tourists,
+                    local businesses, and tribal communities together on one trusted platform.
+                </p>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                {% for stat in [('50+','Destinations','🗺️'),('120+','Verified
+                Stays','🏡'),('30+','Experiences','🎟️'),('5K+','Happy Tourists','😊')] %}
+                <div class="feat-card" style="text-align:center;padding:24px 16px;">
+                    <div style="font-size:2rem;margin-bottom:8px;">{{ stat[2] }}</div>
+                    <div style="font-size:1.6rem;font-weight:800;color:var(--accent-light);">{{ stat[0] }}</div>
+                    <div style="font-size:0.82rem;color:var(--text-muted);">{{ stat[1] }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Values -->
+        <div class="text-center reveal">
+            <span class="section-tag">Our Values</span>
+            <h2 class="section-title">What We Stand For</h2>
+            <p class="section-sub">Built with purpose — for people, planet and prosperity.</p>
+        </div>
+        <div class="feat-grid reveal">
+            <div class="feat-card">
+                <div class="feat-icon">✅</div>
+                <div class="feat-title">Trust & Verification</div>
+                <p class="feat-desc">Every listing is verified by local authorities — no fake or misleading info.</p>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon">🏘️</div>
+                <div class="feat-title">Tribal Empowerment</div>
+                <p class="feat-desc">We put tribal livelihoods first — direct bookings mean direct income.</p>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon">🌱</div>
+                <div class="feat-title">Sustainable Tourism</div>
+                <p class="feat-desc">We promote eco-responsible travel to preserve Kanyakumari's natural beauty.</p>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon">🤝</div>
+                <div class="feat-title">Community First</div>
+                <p class="feat-desc">Local businesses and guides are our priority partners — not large chains.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="section" style="background:rgba(27,67,50,0.07);border-top:1px solid var(--glass-border);">
+    <div class="container text-center reveal">
+        <span class="section-tag">Join Us</span>
+        <h2 class="section-title">Be Part of the Journey</h2>
+        <p class="section-sub" style="margin-bottom:32px;">Whether you're a tourist, local vendor, or tribal artisan —
+            there's a place for you here.</p>
+        <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+            <a href="/auth/register" class="btn btn-primary"><i class="fa fa-user-plus"></i> Create Account</a>
+            <a href="/contact" class="btn btn-outline"><i class="fa fa-envelope"></i> Contact Us</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Find a Stay — KanyaExplore{% endblock %}
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <span class="section-tag">Accommodations</span>
+        <h1>Find Your Perfect Stay</h1>
+        <p>Verified hotels, tribal homestays and eco-lodges across Kanyakumari.</p>
+    </div>
+</div>
+<section class="section">
+    <div class="container">
+        <div class="filter-bar">
+            <button class="filter-btn active">All</button>
+            <button class="filter-btn">🏨 Hotel</button>
+            <button class="filter-btn">🏡 Homestay</button>
+            <button class="filter-btn">🌿 Eco-Lodge</button>
+            <button class="filter-btn">🏘️ Tribal Stay</button>
+        </div>
+        {% if stays %}
+        <div class="grid-3">
+            {% for s in stays %}
+            <div class="stay-card reveal">
+                <div class="stay-img">
+                    {% if s.image_url %}<img src="{{ s.image_url }}" alt="{{ s.name }}">{% endif %}
+                    <span class="stay-verified">✔ Verified</span>
+                </div>
+                <div class="stay-body">
+                    <div class="stay-type">{{ s.acc_type }}</div>
+                    <div class="stay-name">{{ s.name }}</div>
+                    <div class="stay-loc"><i class="fa fa-map-marker-alt"></i> {{ s.location }}</div>
+                    <div class="stay-tags">
+                        {% for tag in (s.amenities or '').split(',')[:3] %}
+                        <span class="stay-tag">{{ tag.strip() }}</span>
+                        {% endfor %}
+                    </div>
+                    <div class="stay-foot">
+                        <div>
+                            <div class="price-main">₹{{ s.price_per_night|int }}</div>
+                            <div class="price-sub">per night</div>
+                        </div>
+                        <a href="/checkout/{{ s.id }}" class="btn btn-primary btn-sm">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="grid-3">
+            {% for s in [
+            ('Tribal Haven Homestay','Tribal Stay','₹800','Kanyakumari Hills','WiFi,Meals,Trekking','🏡'),
+            ('Green Canopy Eco-Lodge','Eco-Lodge','₹1,500','Forest Reserve','Pool,Trekking,Bonfire','🌿'),
+            ('Lakeview Retreat','Homestay','₹1,200','Lakeside','Garden,Boating,Meals','🌊'),
+            ('Heritage Guest House','Hotel','₹2,000','Town Centre','AC,Parking,Breakfast','🏨'),
+            ('Tribal Art Homestay','Tribal Stay','₹900','Tribal Belt','Cultural Tours,Meals,Craft','🎨'),
+            ('Nature Nest Lodge','Eco-Lodge','₹1,800','Hilltop','Bird Watching,Pool,Wi-Fi','🦅')
+            ] %}
+            <div class="stay-card reveal">
+                <div class="stay-img"
+                    style="background:linear-gradient(135deg,#1b4332,#2d6a4f);display:flex;align-items:center;justify-content:center;font-size:3rem;">
+                    {{ s[5] }}<span class="stay-verified">✔ Verified</span>
+                </div>
+                <div class="stay-body">
+                    <div class="stay-type">{{ s[1] }}</div>
+                    <div class="stay-name">{{ s[0] }}</div>
+                    <div class="stay-loc"><i class="fa fa-map-marker-alt"></i> {{ s[3] }}</div>
+                    <div class="stay-tags">
+                        {% for tag in s[4].split(',') %}
+                        <span class="stay-tag">{{ tag }}</span>
+                        {% endfor %}
+                    </div>
+                    <div class="stay-foot">
+                        <div>
+                            <div class="price-main">{{ s[2] }}</div>
+                            <div class="price-sub">per night</div>
+                        </div>
+                        <a href="/auth/login" class="btn btn-primary btn-sm">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

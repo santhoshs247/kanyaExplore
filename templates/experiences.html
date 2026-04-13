@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Experiences — KanyaExplore{% endblock %}
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <span class="section-tag">Experiences</span>
+        <h1>Unforgettable Experiences</h1>
+        <p>Guided treks, cultural tours, wildlife safaris and more — all curated by locals.</p>
+    </div>
+</div>
+<section class="section">
+    <div class="container">
+        <div class="filter-bar">
+            <button class="filter-btn active">All</button>
+            <button class="filter-btn">🥾 Trekking</button>
+            <button class="filter-btn">🏛️ Cultural</button>
+            <button class="filter-btn">🐘 Wildlife</button>
+            <button class="filter-btn">🚣 Water</button>
+        </div>
+        <div class="grid-3">
+            {% for exp in [
+            ('Tribal Forest Trek','🥾 Trekking','₹500','3 hours','Walk through tribal zones with expert guides.','🏕️'),
+            ('Cultural Village Tour','🏛️ Cultural','₹300','2 hours','Experience tribal art, music and traditions
+            live.','🎭'),
+            ('Lake Kayaking','🚣 Water','₹600','2 hours','Paddle across the serene Kanyakumari lake.','🚣'),
+            ('Wildlife Safari','🐘 Wildlife','₹800','4 hours','Spot exotic wildlife in Kottar Sanctuary.','🐘'),
+            ('Bird Watching Walk','🐦 Wildlife','₹400','3 hours','Spot 100+ rare bird species at dawn.','🦜'),
+            ('Sunrise Cliff Walk','🌅 Nature','₹350','2 hours','Walk the coastal cliffs for a panoramic sunrise.','🌊')
+            ] %}
+            <div class="dest-card reveal">
+                <div class="dest-img"
+                    style="background:linear-gradient(135deg,#1b4332,#0d2818);display:flex;align-items:center;justify-content:center;font-size:3.5rem;">
+                    {{ exp[5] }}
+                    <span class="dest-cat">{{ exp[1] }}</span>
+                </div>
+                <div class="dest-body">
+                    <div class="dest-name">{{ exp[0] }}</div>
+                    <div class="dest-desc">{{ exp[4] }}</div>
+                    <div
+                        style="display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:0.82rem;color:var(--text-muted);">
+                        <span><i class="fa fa-clock"></i> {{ exp[3] }}</span>
+                    </div>
+                    <div class="dest-footer">
+                        <span style="font-size:1.2rem;font-weight:800;color:var(--accent-light);">{{ exp[2] }}</span>
+                        <a href="/auth/login" class="btn btn-primary btn-sm">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

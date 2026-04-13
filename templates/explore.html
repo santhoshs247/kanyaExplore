@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Explore Kanyakumari — KanyaExplore{% endblock %}
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <span class="section-tag">Destinations</span>
+        <h1>Explore Kanyakumari</h1>
+        <p>Discover hidden forests, serene lakes, and tribal territories waiting for you.</p>
+    </div>
+</div>
+<section class="section">
+    <div class="container">
+        <div class="filter-bar">
+            <button class="filter-btn active">All</button>
+            <button class="filter-btn">🌿 Nature</button>
+            <button class="filter-btn">💧 Lake</button>
+            <button class="filter-btn">🏔️ Adventure</button>
+            <button class="filter-btn">🏛️ Culture</button>
+            <button class="filter-btn">🐦 Wildlife</button>
+        </div>
+        {% if places %}
+        <div class="grid-3">
+            {% for p in places %}
+            <div class="dest-card reveal">
+                <div class="dest-img">
+                    {% if p.image_url %}<img src="{{ p.image_url }}" alt="{{ p.name }}">{% endif %}
+                    <span class="dest-cat">{{ p.category }}</span>
+                    <span class="dest-rating">⭐ {{ p.rating }}</span>
+                </div>
+                <div class="dest-body">
+                    <div class="dest-name">{{ p.name }}</div>
+                    <div class="dest-desc">{{ p.description }}</div>
+                    <div class="dest-footer">
+                        <span class="dest-loc"><i class="fa fa-map-marker-alt"></i> {{ p.location }}</span>
+                        <a href="/explore/{{ p.id }}" class="btn btn-primary btn-sm">View</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="grid-3">
+            {% for item in [
+            ('Mathikettan Shola','Nature','4.8','Diverse shola forest with rich biodiversity and rare
+            flora.','Kanyakumari','🌲'),
+            ('Kanyakumari Lake','Lake','4.9','Pristine freshwater lake reflecting misty hills at dawn.','Town
+            Centre','💧'),
+            ('Tribal Forest Trail','Adventure','4.7','Walk through tribal territory with authentic guides.','Interior
+            Zone','🏕️'),
+            ('Kottar Wildlife Sanctuary','Wildlife','4.6','Spot elephants, leopards and exotic birds.','Kottar','🐘'),
+            ('Ancient Tribal Village','Culture','4.5','Immersive cultural experience in a living tribal
+            settlement.','Tribal Belt','🏘️'),
+            ('Coastal Cliff Walk','Adventure','4.8','Stunning coastal path with panoramic ocean views.','Southern
+            Coast','🌊')
+            ] %}
+            <div class="dest-card reveal">
+                <div class="dest-img"
+                    style="background:linear-gradient(135deg,#1b4332,#0d2818);display:flex;align-items:center;justify-content:center;font-size:3.5rem;">
+                    {{ item[5] }}
+                    <span class="dest-cat">{{ item[1] }}</span>
+                    <span class="dest-rating">⭐ {{ item[2] }}</span>
+                </div>
+                <div class="dest-body">
+                    <div class="dest-name">{{ item[0] }}</div>
+                    <div class="dest-desc">{{ item[3] }}</div>
+                    <div class="dest-footer">
+                        <span class="dest-loc"><i class="fa fa-map-marker-alt"></i> {{ item[4] }}</span>
+                        <a href="#" class="btn btn-primary btn-sm">View</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
